@@ -1,10 +1,284 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>我的網站</title>
-    </head>
-    <body>
-        <h1>我的標題</h1>
-    </body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Pop｜同色系辨色挑戰</title>
+<style>
+:root{--ink:#20243a;--muted:#7b8195;--accent:#6258d8;--bg:#f4f5fa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f2f1ff,#f8f9fc 48%,#eef5f5);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:820px;margin:auto;padding:20px 15px 40px}.top,.hud,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.top{margin-bottom:16px}.logo{font-weight:950}.tag{font-size:12px;font-weight:850;color:#5148c7;background:#eae9ff;border-radius:99px;padding:7px 11px}
+.card{background:#fff;border:1px solid #e7e8f0;border-radius:24px;padding:22px;box-shadow:0 12px 35px #22294a0d}.intro{text-align:center;padding:32px 22px}.emoji{font-size:48px}h1{font-size:clamp(29px,6vw,42px);margin:8px 0}.muted{color:var(--muted);line-height:1.7}.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}.stat{background:#f6f6fb;border-radius:13px;padding:10px 16px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer}.primary,.ghost{border:0;border-radius:14px;padding:13px 20px;font-weight:850}.primary{background:var(--accent);color:#fff}.ghost{background:#eff0f7;color:var(--ink)}
+.hud{font-weight:850;font-size:14px}.time-wrap{position:relative;display:inline-flex;align-items:center}.penalty-pop{position:absolute;left:50%;top:2px;transform:translateX(-50%);color:#e33445;font-size:22px;font-weight:1000;line-height:1;text-shadow:0 1px 2px #fff;pointer-events:none;white-space:nowrap;z-index:5;animation:penaltyDrop .8s cubic-bezier(.2,.7,.25,1) forwards}@keyframes penaltyDrop{0%{opacity:0;transform:translate(-50%,-12px) scale(.8)}15%{opacity:1;transform:translate(-50%,2px) scale(1.12)}100%{opacity:0;transform:translate(-50%,38px) scale(.92)}}@media(prefers-reduced-motion:reduce){.penalty-pop{animation:none;opacity:0}}.meter{height:8px;background:#eceef5;border-radius:10px;overflow:hidden;margin:13px 0 20px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#6c61e7,#a18cff);transition:width .2s}
+.instruction{text-align:center;font-weight:850;margin:4px 0 13px}.target-wrap{display:flex;justify-content:center;margin-bottom:18px}.target{width:min(290px,75vw);height:145px;border-radius:18px;overflow:hidden;border:4px solid white;box-shadow:0 5px 18px #20243a20}.target svg,.tile svg{width:100%;height:100%;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border:3px solid transparent;padding:0;border-radius:17px;overflow:hidden;background:#f5f5f8;box-shadow:0 4px 12px #20243a12;aspect-ratio:1.35;transition:.12s}.tile:hover{transform:translateY(-2px)}.tile:disabled{cursor:default;opacity:.83}.tile.correct{border-color:#159766;box-shadow:0 0 0 3px #15976625}.tile.wrong{border-color:#df5361}.notice{text-align:center;min-height:27px;margin-top:15px;font-weight:850}.notice.good{color:#168557}.notice.bad{color:#d14454}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.hide{display:none!important}.end{text-align:center}.end .score{font-size:56px;font-weight:950;color:var(--accent)}.end h2{margin:4px;font-size:30px}.question-log{margin:20px auto 4px;max-width:650px;text-align:left}.question-log h3{margin:0 0 10px;font-size:17px}.q-row{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 12px;margin:7px 0;border-radius:12px;background:#f7f7fc;font-size:13px}.q-row.good{border-left:4px solid #159766}.q-row.bad{border-left:4px solid #df5361}.q-row .q-comment{color:var(--muted);font-size:12px;line-height:1.5}.q-row strong{white-space:nowrap}.q-total{display:flex;justify-content:space-between;padding:12px;margin-top:10px;border-radius:12px;background:#eeedff;font-weight:900}
+@media(max-width:520px){main{padding:13px 11px 30px}.card{padding:17px;border-radius:20px}.grid{gap:8px}.tile{border-radius:13px;aspect-ratio:1.15}.target{height:125px}.hud{font-size:12px}}
+
+.mode-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.mode-card{border:2px solid #e8e8f2;background:#fafaff;border-radius:18px;padding:16px 10px;text-align:center;color:var(--ink);transition:.15s}
+.mode-card:hover{transform:translateY(-3px);border-color:#8279e8;background:#f3f1ff}
+.mode-card b{display:block;font-size:18px;margin:5px 0}.mode-card small{display:block;color:var(--muted);line-height:1.5;font-size:12px}
+.mode-icon{font-size:30px}.special-banner{display:none;text-align:center;border-radius:12px;padding:9px;margin:0 0 12px;font-weight:950;background:#fff0c9;color:#9a5a00}
+.special-banner.show{display:block;animation:popIn .25s ease-out}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.hud-extra{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:850}
+.hearts{color:#e34c68;letter-spacing:2px}.item-tray{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item-pill{border:0;border-radius:999px;padding:8px 12px;background:#f1efff;color:#5148c7;font-size:12px;font-weight:850}
+.item-pill:disabled{opacity:.4;cursor:default}.mode-chip{background:#efefff;color:#5148c7;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}
+@media(max-width:700px){.mode-list{grid-template-columns:repeat(2,1fr);gap:9px}.mode-card{display:flex;align-items:center;text-align:left;gap:12px;padding:12px}.mode-icon{font-size:28px}.mode-card b{margin:0 0 3px}.mode-card small{font-size:11px}}
+
+#play{position:relative;padding-top:54px}
+.popup-toast{position:absolute;top:12px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:20;
+background:#282746;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:900;
+box-shadow:0 6px 20px #17152b30;opacity:0;pointer-events:none;white-space:normal;text-align:center;
+width:max-content;max-width:calc(100% - 28px);transition:opacity .2s,transform .2s}
+.popup-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mode-list .mode-card{min-height:132px}
+.mode-list .mode-card small{font-size:11px}
+.item-pill{min-width:116px}
+</style></head><body><main>
+<div class="top"><div class="logo">🖼️ Color Pop 色感挑戰</div><span class="tag">同色系・高難度</span></div>
+<section class="card intro" id="start">
+<div class="emoji">🎨</div><h1>Color Pop 色感挑戰</h1>
+<p class="muted">找出同色系裡最細微的差異！<br>純色九宮格，考驗你的真實色感。</p>
+<div class="mode-list">
+<button class="mode-card" data-mode="normal"><span class="mode-icon">🌱</span><span><b>普通模式</b><small>120 秒・連擊與警告<br>只有雙倍得分特殊關卡</small></span></button>
+<button class="mode-card" data-mode="hard"><span class="mode-icon">🔥</span><span><b>困難模式</b><small>普通模式內容＋三顆生命<br>顏色差距更小</small></span></button>
+<button class="mode-card" data-mode="items"><span class="mode-icon">🎁</span><span><b>道具賽</b><small>120 秒・連擊＋道具<br>達成連擊條件領道具</small></span></button>
+<button class="mode-card" data-mode="fun"><span class="mode-icon">🎉</span><span><b>娛樂模式</b><small>不限時・全部特殊關卡<br>想玩多久就玩多久</small></span></button>
+</div>
+<div class="stats"><div class="stat"><b>120 秒</b><span>限時模式</span></div><div class="stat"><b>9 格</b><span>純色選項</span></div><div class="stat"><b>4 種</b><span>遊戲模式</span></div></div>
+<p class="muted" style="font-size:12px">道具賽：每種道具每局最多獲得 2 次，需達成連擊條件。娛樂模式：無倒數，包含所有特殊挑戰。</p>
+</section>
+<section class="card hide" id="play"><div class="hud"><span class="time-wrap" id="timeWrap">⏱ <span id="time">120</span>s</span><span>⭐ <span id="score">0</span></span><span>🔥 <span id="combo">0</span> 連擊</span><span id="level">難度 1</span></div><div class="hud-extra"><span class="mode-chip" id="modeLabel">普通模式</span><span id="hearts" class="hearts"></span><span id="wrongStreak">失誤 0 次</span></div><div class="meter"><div class="fill" id="progress"></div></div>
+<div class="popup-toast" id="popupToast" role="status" aria-live="polite"></div><div class="instruction" id="instruction">找出和上方純色圖片完全相同的一張</div><div class="target-wrap"><div class="target" id="target"></div></div><div class="grid" id="choices"></div><div class="notice" id="notice" aria-live="polite"></div><div class="item-tray" id="itemTray"></div><div class="bottom"><span class="muted" id="round">第 1 題</span><button class="ghost" id="quit">結束挑戰</button></div></section>
+<section class="card end hide" id="finish"><div class="emoji" id="medal">🏆</div><h2>挑戰完成！</h2><div class="score" id="finalScore">0</div><div class="muted">答對題數</div><p class="muted" id="summary"></p><div id="questionLog" class="question-log"></div><button class="primary" id="again">回到模式選擇</button></section>
+<p class="muted" style="font-size:12px;text-align:center;margin-top:16px">提示：每張圖片都是純色，沒有紋理、圖案或漸層；難度越高，顏色差距越小。</p>
+</main>
+
+
+<script>
+const $=id=>document.getElementById(id);
+let score=0,combo=0,bestCombo=0,seconds=120,round=0,correctCount=0,timer=null,locked=false,level=1;
+let mode="normal",wrongStreak=0,lives=3,specialType=null,specialDeadline=0;
+let inventory={time:0,shield:0,double:0,freeze:0},activeShield=false,doubleNext=false,freezeUntil=0,toastTimer=null,itemGiftElapsed=0;
+let questionHistory=[], commentBags={good:[],bad:[]};
+const ITEM_LIMIT=2;
+
+const praiseA=["眼力很棒","觀察得真仔細","你的色感正在發光","這次判斷很漂亮","反應越來越俐落","細節都被你注意到了","很有耐心地比較","這題掌握得很好","你正在累積實力","每一次嘗試都在進步","保持這份自信","這份專注值得稱讚"];
+const praiseB=["繼續保持，下一題也值得期待！","漂亮的一分，替自己拍拍手！","你比剛剛又更熟練了！","這就是練習帶來的成果！","很棒，帶著好手感繼續前進！","你的努力正在變成好眼力！","相信自己的觀察，做得很好！","這一步很成功，繼續加油！","穩穩前進，你做得到！","今天的色感表現很有亮點！","再接再厲，精彩還在後面！","這個好表現值得記住！"];
+const cheerA=["沒關係","這題只是小小的練習","每個高手都會遇到難題","別急，慢慢觀察就好","一次失誤不代表什麼","你願意挑戰就很棒","下一題又是全新的機會","保持好奇心就對了","把這題當成經驗值","你的進步不會被一題定義","深呼吸，重新找回節奏","勇敢嘗試本身就值得鼓勵"];
+const cheerB=["你已經很努力了，下一題再試試看！","放慢一點比較明暗與飽和度，你可以的！","休息一下眼睛，再出發也很棒！","每次練習都會讓色感更敏銳！","相信自己，下一次可能就成功！","別讓一題影響心情，繼續享受遊戲！","慢慢來，你正在累積辨色經驗！","今天願意挑戰的你已經很棒了！","把注意力放回顏色，下一題加油！","答錯也有收穫，繼續向前吧！","你的努力很重要，保持好心情！","再給自己一次機會，會越玩越順！"];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextComment(ok){
+ const key=ok?"good":"bad",a=ok?praiseA:cheerA,b=ok?praiseB:cheerB;
+ if(!commentBags[key].length)commentBags[key]=shuffle(a.flatMap(x=>b.map(y=>`${x}！${y}`)));
+ return commentBags[key].pop();
+}
+
+const families=[{h:8,n:"珊瑚紅"},{h:28,n:"琥珀橘"},{h:48,n:"奶油黃"},{h:125,n:"苔蘚綠"},{h:165,n:"薄荷青"},{h:195,n:"海洋藍"},{h:222,n:"靛藍"},{h:258,n:"薰衣草紫"},{h:300,n:"莓果粉"}];
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const untimed=()=>mode==="fun";
+function hsl(h,s,l){return `hsl(${h} ${s}% ${l}%)`}
+function makeArt(h,s,l){return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="${hsl(h,s,l)}"/></svg>`}
+function modeName(){return mode==="normal"?"普通模式":mode==="hard"?"困難模式":mode==="items"?"道具賽":"娛樂模式"}
+function toast(message){
+ const el=$("popupToast");el.textContent=message;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function renderHearts(){$("hearts").textContent=mode==="hard"?"❤️".repeat(lives)+"🖤".repeat(3-lives):""}
+function renderItems(){
+ const tray=$("itemTray");tray.innerHTML="";
+ if(mode!=="items")return;
+ const items=[
+  ["⏱ +5秒","time","連續答對 2、4 題"],
+  ["🛡️ 防護罩","shield","連續答對 4、8 題"],
+  ["✨ 雙倍分數","double","連續答對 3、6 題"],
+  ["❄️ 凍結5秒","freeze","連續答對 5、10 題"]
+ ];
+ items.forEach(([label,key,condition])=>{
+  const b=document.createElement("button");b.className="item-pill";
+  b.textContent=`${label} ×${inventory[key]}`;
+  b.title=`${condition}｜單局最多獲得 ${ITEM_LIMIT} 次`;
+  b.disabled=inventory[key]<=0||locked;
+  b.onclick=()=>useItem(key);tray.appendChild(b);
+ });
+}
+function earnItem(key,label){
+ if(inventory[key]>=ITEM_LIMIT)return false;
+ inventory[key]++;renderItems();toast(`🎁 達成條件！獲得${label} ×1`);
+ return true;
+}
+function checkItemRewards(){
+ if(mode!=="items")return;
+ const milestones=[
+  [2,"time","⏱ +5 秒"],[4,"time","⏱ +5 秒"],
+  [3,"double","✨ 雙倍分數"],[6,"double","✨ 雙倍分數"],
+  [4,"shield","🛡️ 防護罩"],[8,"shield","🛡️ 防護罩"],
+  [5,"freeze","❄️ 凍結時間"],[10,"freeze","❄️ 凍結時間"]
+ ];
+ const found=milestones.find(([n])=>n===combo);
+ if(found)earnItem(found[1],found[2]);
+}
+function useItem(key){
+ if(mode!=="items"||locked||inventory[key]<=0)return;
+ inventory[key]--;
+ if(key==="time"){seconds=Math.min(120,seconds+5);$("time").textContent=Math.ceil(seconds);toast("⏱ 使用時間補給！增加 5 秒")}
+ if(key==="shield"){activeShield=true;toast("🛡️ 防護罩啟動！下次答錯不扣秒")}
+ if(key==="double"){doubleNext=true;toast("✨ 雙倍分數啟動！下一題答對分數加倍")}
+ if(key==="freeze"){freezeUntil=Date.now()+5000;toast("❄️ 時間凍結 5 秒！")}
+ renderItems();
+}
+function start(selectedMode){
+ mode=selectedMode;score=0;combo=0;bestCombo=0;seconds=120;round=0;correctCount=0;level=1;wrongStreak=0;lives=3;itemGiftElapsed=0;
+ inventory={time:0,shield:0,double:0,freeze:0};questionHistory=[];commentBags={good:[],bad:[]};activeShield=false;doubleNext=false;freezeUntil=0;specialType=null;specialDeadline=0;
+ clearInterval(timer);clearTimeout(toastTimer);
+ $("score").textContent=0;$("combo").textContent=0;$("time").textContent=untimed()?"∞":"120";$("progress").style.width="100%";
+ $("progress").parentElement.style.display=untimed()?"none":"block";
+ $("modeLabel").textContent=modeName();$("wrongStreak").textContent="失誤 0 次";renderHearts();renderItems();
+ $("start").classList.add("hide");$("finish").classList.add("hide");$("play").classList.remove("hide");
+ next();
+ let last=Date.now();
+ timer=setInterval(()=>{
+   const now=Date.now(),delta=now-last;last=now;
+   if(specialType==="lightning"&&specialDeadline&&now>=specialDeadline&&!locked){timeoutQuestion();return}
+   if(mode==="items"){
+     itemGiftElapsed+=delta/1000;
+     if(itemGiftElapsed>=20){
+       itemGiftElapsed-=20;
+       const available=["time","shield","double","freeze"].filter(key=>inventory[key]<ITEM_LIMIT);
+       if(available.length){
+         const key=available[Math.floor(Math.random()*available.length)];
+         const labels={time:"⏱ +5 秒",shield:"🛡️ 防護罩",double:"✨ 雙倍分數",freeze:"❄️ 凍結時間"};
+         earnItem(key,labels[key]);
+         toast(`🎁 遊玩滿 20 秒，獲得${labels[key]} ×1！`);
+       }
+     }
+   }
+   if(untimed())return;
+   if(now<freezeUntil)return;
+   seconds-=delta/1000;
+   $("time").textContent=Math.max(0,Math.ceil(seconds));
+   $("progress").style.width=Math.max(0,seconds/120*100)+"%";
+   if(seconds<=0)end("time");
+ },100);
+}
+function chooseSpecial(){
+ if(mode==="fun" && round>1 && round%3===0){
+   const all=["lightning","extreme","double","doubletrap","reverse"];
+   return all[Math.floor(Math.random()*all.length)];
+ }
+ if(mode!=="fun" && round>1 && round%5===0)return "double";
+ return null;
+}
+function specialMessage(type){
+ return ({
+  lightning:"⚡ 閃電挑戰！你只有 5 秒選出正確顏色！",
+  extreme:"👁️ 極限色差！仔細比較幾乎一樣的顏色！",
+  double:"🌟 雙倍得分！這題答對分數 ×2！",
+  doubletrap:"🪤 雙重陷阱！有兩格非常接近，別被騙了！",
+  reverse:"🔄 反轉挑戰！找出與目標色差異最大的一格！"
+ })[type];
+}
+function next(){
+ if(!untimed()&&seconds<=0){end("time");return}
+ locked=false;round++;level=round>18?3:round>5?2:1;
+ $("level").textContent="難度 "+level;$("round").textContent=`答對 ${correctCount} 題 · 第 ${round} 題`;
+ $("notice").textContent="";$("notice").className="notice";
+ specialType=chooseSpecial();specialDeadline=0;
+ $("instruction").textContent=specialType==="reverse"?"找出與上方純色差異最大的一格":"找出和上方純色圖片完全相同的一張";
+ if(specialType){toast(specialMessage(specialType));if(specialType==="lightning")specialDeadline=Date.now()+5000}
+ let fam=families[(round-1)%families.length];
+ let baseS=level===1?65:level===2?58:54,baseL=level===1?57:level===2?56:55;
+ let target={h:fam.h+rand(-2,2),s:baseS+rand(-4,4),l:baseL+rand(-3,3)};
+ let spread=specialType==="extreme"?2.1:(level===1?14:level===2?9:4.5);
+ // 每三題安排一題簡單暖身題；中等難度區間也稍微拉長
+ const easyRound = round%3===0 && !specialType;
+ if(easyRound){
+   spread*=1.35;
+   toast("🌱 暖身題！這題的顏色差異比較明顯，放輕鬆找找看！");
+ }
+ if(mode==="hard")spread*=.82;
+ let candidates=[];
+ if(specialType==="reverse"){
+   for(let i=0;i<9;i++){
+    let scale=rand(3,spread+8),angle=rand(0,Math.PI*2);
+    candidates.push({h:target.h+rand(-1,1),s:Math.max(28,Math.min(88,target.s+Math.cos(angle)*scale)),l:Math.max(22,Math.min(82,target.l+Math.sin(angle)*scale))});
+   }
+ }else{
+   candidates=[target];
+   while(candidates.length<9){
+    let v={h:target.h+rand(-1.3,1.3),s:Math.max(28,Math.min(88,target.s+rand(-spread,spread))),l:Math.max(22,Math.min(82,target.l+rand(-spread,spread)))};
+    if(!candidates.some(x=>Math.abs(x.s-v.s)<1.4&&Math.abs(x.l-v.l)<1.4))candidates.push(v);
+   }
+   if(specialType==="doubletrap"){
+    candidates[1]={h:target.h+rand(-.3,.3),s:target.s+rand(-1.4,1.4),l:target.l+rand(-1.4,1.4)};
+    candidates[2]={h:target.h+rand(-.3,.3),s:target.s+rand(-1.4,1.4),l:target.l+rand(-1.4,1.4)};
+   }
+ }
+ let answer;
+ if(specialType==="reverse"){
+   const dist=v=>Math.hypot(v.s-target.s,v.l-target.l);
+   answer=candidates.reduce((a,b)=>dist(a)>dist(b)?a:b);
+ }else answer=target;
+ candidates.sort(()=>Math.random()-.5);
+ $("target").innerHTML=makeArt(target.h,target.s,target.l);$("choices").innerHTML="";
+ candidates.forEach((v)=>{
+  let b=document.createElement("button");b.className="tile";b.innerHTML=makeArt(v.h,v.s,v.l);
+  b.setAttribute("aria-label","選擇純色圖片");b.dataset.correct=String(v===answer);
+  b.onclick=()=>pick(b);$("choices").appendChild(b);
+ });
+ renderItems();
+}
+function timeoutQuestion(){
+ if(locked)return;locked=true;specialDeadline=0;
+ [...$("choices").children].forEach(b=>{b.disabled=true;if(b.dataset.correct==="true")b.classList.add("correct")});
+ wrongResult(true);
+}
+function wrongResult(timedOut=false){
+ const comment=nextComment(false);questionHistory.push({number:round,correct:false,points:0,comment});
+ combo=0;wrongStreak++;$("combo").textContent=combo;$("wrongStreak").textContent=`失誤 ${wrongStreak} 次`;
+ if(mode==="items"&&activeShield){activeShield=false;toast("🛡️ 防護罩擋住失誤！這次沒有扣秒")}
+ else if(!untimed()){
+   seconds=Math.max(0,seconds-2);$("time").textContent=Math.ceil(seconds);$("progress").style.width=Math.max(0,seconds/120*100)+"%";
+   const pop=document.createElement("span");pop.className="penalty-pop";pop.textContent="-2";pop.setAttribute("aria-hidden","true");$("timeWrap").appendChild(pop);setTimeout(()=>pop.remove(),850);
+   $("notice").textContent=(timedOut?"閃電挑戰超時！扣 2 秒":"差一點！扣 2 秒，綠框是正確圖片")+"　"+comment;$("notice").className="notice bad";
+ }else{$("notice").textContent=(timedOut?"閃電挑戰超時！":"答錯了，再接再厲！")+"　"+comment;$("notice").className="notice bad"}
+ if(mode==="hard"){lives--;renderHearts()}
+ if(wrongStreak===2)toast("⚠️ 小心！已連續失誤 2 次");
+ if(wrongStreak===5){toast("🚨 色感警報！連續失誤 5 次");$("play").animate([{transform:"translateX(0)"},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}],260)}
+ if(mode==="hard"&&lives<=0){toast("💔 生命值用完了！");setTimeout(()=>end("lives"),700);return}
+ setTimeout(()=>{if(untimed()||seconds>0)next();else end("time")},750);
+}
+function pick(btn){
+ if(locked)return;locked=true;specialDeadline=0;
+ let ok=btn.dataset.correct==="true";
+ [...$("choices").children].forEach(b=>{b.disabled=true;if(b.dataset.correct==="true")b.classList.add("correct")});
+ if(ok){
+   correctCount++;wrongStreak=0;$("wrongStreak").textContent="失誤 0 次";combo++;bestCombo=Math.max(bestCombo,combo);
+   let pts=(level*10)+Math.min(combo-1,8)*2;
+   if(specialType==="double"||doubleNext)pts*=2;
+   doubleNext=false;score+=pts;
+   const comment=nextComment(true);questionHistory.push({number:round,correct:true,points:pts,comment});
+   $("notice").textContent=(combo>=10?`🔥 ${combo} 連擊！色彩之神降臨！ +${pts} 分`:combo>=5?`✨ ${combo} 連擊！色感覺醒！ +${pts} 分`:combo>=3?`⚡ ${combo} 連擊！Nice！ +${pts} 分`:`眼力太好了！ +${pts} 分`)+"　"+comment;
+   $("notice").className="notice good";
+   checkItemRewards();
+   if(combo===3)toast("🔥 3 連擊！Nice！");
+   else if(combo===5)toast("✨ 5 連擊！色感覺醒！");
+   else if(combo===10)toast("🏆 10 連擊！色彩之神！");
+ }else{btn.classList.add("wrong");wrongResult(false)}
+ $("score").textContent=score;$("combo").textContent=combo;$("time").textContent=untimed()?"∞":Math.ceil(seconds);
+ if(ok)setTimeout(()=>{if(untimed()||seconds>0)next();else end("time")},650);
+}
+function rankFor(n){return n>=40?"色彩之神":n>=30?"色彩大師":n>=20?"調色高手":n>=10?"色感學徒":"色彩新手"}
+function end(reason){
+ clearInterval(timer);$("play").classList.add("hide");$("finish").classList.remove("hide");
+ $("finalScore").textContent=correctCount;$("medal").textContent=correctCount>=40?"🏆":correctCount>=30?"🥇":correctCount>=20?"🥈":"🎨";
+ $("summary").textContent=`${modeName()}結束！答對 ${correctCount} 題，總得分 ${score} 分，最高連擊 ${bestCombo} 次。稱號：${rankFor(correctCount)}。${reason==="lives"?"生命值已耗盡。":reason==="time"?"時間結束！":"再來挑戰更高紀錄吧！"}`;
+ const log=$("questionLog");
+ const rows=questionHistory.map(q=>`<div class="q-row ${q.correct?"good":"bad"}"><span>第 ${q.number} 題</span><span><b>${q.correct?"✓ 答對":"✕ 答錯"}</b><br><span class="q-comment">${q.comment}</span></span><strong>${q.correct?"＋"+q.points:"0"} 分</strong></div>`).join("");
+ log.innerHTML=`<h3>📋 每題得分紀錄（共 ${questionHistory.length} 題）</h3>${rows||'<p class="muted">這次還沒有完成題目紀錄。</p>'}<div class="q-total"><span>答對 ${correctCount} 題</span><span>總分 ${score} 分</span></div>`;
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
+$("again").onclick=()=>{$("finish").classList.add("hide");$("start").classList.remove("hide")};
+$("quit").onclick=()=>end("quit");
+</script>
+
+</body></html>
