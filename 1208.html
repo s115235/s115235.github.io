@@ -3,11 +3,11 @@
 <style>
 :root{--ink:#20243a;--muted:#7b8195;--accent:#6258d8;--bg:#f4f5fa}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f2f1ff,#f8f9fc 48%,#eef5f5);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:820px;margin:auto;padding:20px 15px 40px}.top,.hud,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.top{margin-bottom:16px}.logo{font-weight:950}.tag{font-size:12px;font-weight:850;color:#5148c7;background:#eae9ff;border-radius:99px;padding:7px 11px}
+main{max-width:1280px;margin:auto;padding:20px 15px 40px}.top,.hud,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.top{margin-bottom:16px}.logo{font-weight:950}.tag{font-size:12px;font-weight:850;color:#5148c7;background:#eae9ff;border-radius:99px;padding:7px 11px}
 .card{background:#fff;border:1px solid #e7e8f0;border-radius:24px;padding:22px;box-shadow:0 12px 35px #22294a0d}.intro{text-align:center;padding:32px 22px}.emoji{font-size:48px}h1{font-size:clamp(29px,6vw,42px);margin:8px 0}.muted{color:var(--muted);line-height:1.7}.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}.stat{background:#f6f6fb;border-radius:13px;padding:10px 16px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
 button{font:inherit;cursor:pointer}.primary,.ghost{border:0;border-radius:14px;padding:13px 20px;font-weight:850}.primary{background:var(--accent);color:#fff}.ghost{background:#eff0f7;color:var(--ink)}
 .hud{font-weight:850;font-size:14px}.time-wrap{position:relative;display:inline-flex;align-items:center}.penalty-pop{position:absolute;left:50%;top:2px;transform:translateX(-50%);color:#e33445;font-size:22px;font-weight:1000;line-height:1;text-shadow:0 1px 2px #fff;pointer-events:none;white-space:nowrap;z-index:5;animation:penaltyDrop .8s cubic-bezier(.2,.7,.25,1) forwards}@keyframes penaltyDrop{0%{opacity:0;transform:translate(-50%,-12px) scale(.8)}15%{opacity:1;transform:translate(-50%,2px) scale(1.12)}100%{opacity:0;transform:translate(-50%,38px) scale(.92)}}@media(prefers-reduced-motion:reduce){.penalty-pop{animation:none;opacity:0}}.meter{height:8px;background:#eceef5;border-radius:10px;overflow:hidden;margin:13px 0 20px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#6c61e7,#a18cff);transition:width .2s}
-.instruction{text-align:center;font-weight:850;margin:4px 0 13px}.question-layout{display:block}.target-wrap{display:flex;justify-content:center;margin-bottom:18px}.target{width:min(290px,75vw);height:145px;border-radius:18px;overflow:hidden;border:4px solid white;box-shadow:0 5px 18px #20243a20}.target svg,.tile svg{width:100%;height:100%;display:block}
+.instruction{text-align:center;font-weight:850;margin:8px 0 4px;padding:9px 12px;border-radius:12px;background:#f0efff;color:#5146b8;line-height:1.45;border:1px solid #d9d4ff}.question-layout{display:block}.target-wrap{display:flex;justify-content:center;margin-bottom:18px}.target{width:min(290px,75vw);height:145px;border-radius:18px;overflow:hidden;border:4px solid white;box-shadow:0 5px 18px #20243a20}.target svg,.tile svg{width:100%;height:100%;display:block}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border:3px solid transparent;padding:0;border-radius:17px;overflow:hidden;background:#f5f5f8;box-shadow:0 4px 12px #20243a12;aspect-ratio:1.35;transition:.12s}.tile:hover{transform:translateY(-2px)}.tile:disabled{cursor:default;opacity:.83}.tile.correct{border-color:#159766;box-shadow:0 0 0 3px #15976625}.tile.wrong{border-color:#df5361}.notice{text-align:center;min-height:27px;margin-top:15px;font-weight:850}.notice.good{color:#168557}.notice.bad{color:#d14454}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.hide{display:none!important}.end{text-align:center}.end .score{font-size:56px;font-weight:950;color:var(--accent)}.end h2{margin:4px;font-size:30px}.question-log{margin:20px auto 4px;max-width:650px;text-align:left}.question-log h3{margin:0 0 10px;font-size:17px}.q-row{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 12px;margin:7px 0;border-radius:12px;background:#f7f7fc;font-size:13px}.q-row.good{border-left:4px solid #159766}.q-row.bad{border-left:4px solid #df5361}.q-row .q-comment{color:var(--muted);font-size:12px;line-height:1.5}.q-row strong{white-space:nowrap}.q-total{display:flex;justify-content:space-between;padding:12px;margin-top:10px;border-radius:12px;background:#eeedff;font-weight:900}
 @media(max-width:520px){main{padding:13px 11px 30px}.card{padding:17px;border-radius:20px}.grid{gap:8px}.tile{border-radius:13px;aspect-ratio:1.15}.target{height:125px}.hud{font-size:12px}}
 
@@ -31,12 +31,18 @@ box-shadow:0 6px 20px #17152b30;opacity:0;pointer-events:none;white-space:normal
 width:max-content;max-width:calc(100% - 28px);transition:opacity .2s,transform .2s}
 .popup-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .mode-list .mode-card{min-height:132px}
+.record-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.record-card{background:linear-gradient(145deg,#fff8d8,#fff0b5);border:2px solid #f2c94c;border-radius:16px;padding:15px 10px;text-align:center;color:#664b00;font-size:14px;box-shadow:0 4px 0 #d9ad30,0 7px 15px #b98b2020}
+.record-card small{display:block;font-size:13px;font-weight:850;color:#775600}
+.record-card strong{display:block;color:#5c43d6;font-size:clamp(26px,3vw,34px);font-weight:1000;margin:6px 0;line-height:1.1;text-shadow:0 1px #fff}
+#start h3{font-size:clamp(21px,3vw,27px);font-weight:1000;color:#4938b8;margin:18px 0 8px!important;text-shadow:0 1px 0 #fff}
+@media(max-width:700px){.record-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mode-list .mode-card small{font-size:11px}
 .item-pill{min-width:116px}
 
 /* Desktop side-by-side game layout: target on the left, answer tiles on the right. */
 @media (min-width: 900px) {
-  main{max-width:1120px;padding:10px 18px 14px}
+  main{max-width:1280px;padding:10px 28px 14px}
   .top{margin-bottom:9px}
   .card{padding:16px;border-radius:20px}
   .intro{padding:18px 18px}
@@ -240,6 +246,7 @@ width:max-content;max-width:calc(100% - 28px);transition:opacity .2s,transform .
   #play .grid { height: min(32svh, 220px); gap: 5px; }
 }
 
+
 </style></head><body><main>
 <div class="top"><div class="logo">🖼️ Color Pop 色感挑戰</div><span class="tag">同色系・高難度</span></div>
 <section class="card intro" id="start">
@@ -252,10 +259,11 @@ width:max-content;max-width:calc(100% - 28px);transition:opacity .2s,transform .
 <button class="mode-card" data-mode="fun"><span class="mode-icon">🎉</span><span><b>娛樂模式</b><small>不限時・全部特殊關卡<br>想玩多久就玩多久</small></span></button>
 </div>
 <div class="stats"><div class="stat"><b>120 秒</b><span>限時模式</span></div><div class="stat"><b>9 格</b><span>純色選項</span></div><div class="stat"><b>4 種</b><span>遊戲模式</span></div></div>
+<h3 style="margin:10px 0 5px;text-align:center">🏆 各模式最高紀錄</h3><div class="record-board" id="recordBoard"></div>
 <p class="muted" style="font-size:12px">道具賽：每種道具每局最多獲得 2 次，需達成連擊條件。娛樂模式：無倒數，包含所有特殊挑戰。</p>
 </section>
 <section class="card hide" id="play"><div class="hud"><span class="time-wrap" id="timeWrap">⏱ <span id="time">120</span>s</span><span>⭐ <span id="score">0</span></span><span>🔥 <span id="combo">0</span> 連擊</span><span id="level">難度 1</span></div><div class="hud-extra"><span class="mode-chip" id="modeLabel">普通模式</span><span id="hearts" class="hearts"></span><span id="wrongStreak">失誤 0 次</span></div><div class="meter"><div class="fill" id="progress"></div></div>
-<div class="popup-toast" id="popupToast" role="status" aria-live="polite"></div><div class="instruction" id="instruction">找出和目標純色圖片完全相同的一張</div><div class="question-layout"><div class="target-wrap"><div class="target" id="target"></div></div><div class="grid" id="choices"></div></div><div class="notice" id="notice" aria-live="polite"></div><div class="item-tray" id="itemTray"></div><div class="bottom"><span class="muted" id="round">第 1 題</span><button class="ghost" id="quit">結束挑戰</button></div></section>
+<div class="popup-toast" id="popupToast" role="status" aria-live="polite"></div><div class="question-layout"><div class="target-wrap"><div class="target" id="target"></div></div><div class="grid" id="choices"></div></div><div class="notice" id="notice" aria-live="polite"></div><div class="instruction" id="instruction">找出和目標純色圖片完全相同的一張</div><div class="item-tray" id="itemTray"></div><div class="bottom"><span class="muted" id="round">第 1 題</span><button class="ghost" id="quit">結束挑戰</button></div></section>
 <section class="card end hide" id="finish"><div class="emoji" id="medal">🏆</div><h2>挑戰完成！</h2><div class="score" id="finalScore">0</div><div class="muted">答對題數</div><p class="muted" id="summary"></p><div id="questionLog" class="question-log"></div><button class="primary" id="again">回到模式選擇</button></section>
 <p class="muted" style="font-size:12px;text-align:center;margin-top:16px">提示：每張圖片都是純色，沒有紋理、圖案或漸層；難度越高，顏色差距越小。</p>
 </main>
@@ -265,7 +273,7 @@ width:max-content;max-width:calc(100% - 28px);transition:opacity .2s,transform .
 const $=id=>document.getElementById(id);
 let score=0,combo=0,bestCombo=0,seconds=120,round=0,correctCount=0,timer=null,locked=false,level=1;
 let mode="normal",wrongStreak=0,lives=3,specialType=null,specialDeadline=0;
-let inventory={time:0,shield:0,double:0,freeze:0},activeShield=false,doubleNext=false,freezeUntil=0,toastTimer=null,itemGiftElapsed=0;
+let inventory={time:0,shield:0,double:0,freeze:0},activeShield=false,doubleNext=false,freezeUntil=0,toastTimer=null,toastQueue=[],toastBusy=false,itemGiftElapsed=0;
 let questionHistory=[], commentBags={good:[],bad:[]};
 const ITEM_LIMIT=2;
 
@@ -287,8 +295,19 @@ function hsl(h,s,l){return `hsl(${h} ${s}% ${l}%)`}
 function makeArt(h,s,l){return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="${hsl(h,s,l)}"/></svg>`}
 function modeName(){return mode==="normal"?"普通模式":mode==="hard"?"困難模式":mode==="items"?"道具賽":"娛樂模式"}
 function toast(message){
- const el=$("popupToast");el.textContent=message;el.classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+ // 彈窗訊息獨立排隊顯示：換題不會清除或重設目前彈窗的 2 秒時間。
+ toastQueue.push(message);
+ showNextToast();
+}
+function showNextToast(){
+ if(toastBusy||!toastQueue.length)return;
+ toastBusy=true;
+ const el=$("popupToast");el.textContent=toastQueue.shift();el.classList.add("show");
+ toastTimer=setTimeout(()=>{
+   el.classList.remove("show");
+   toastBusy=false;
+   showNextToast();
+ },2000);
 }
 function renderHearts(){$("hearts").textContent=mode==="hard"?"❤️".repeat(lives)+"🖤".repeat(3-lives):""}
 function renderItems(){
@@ -333,10 +352,19 @@ function useItem(key){
  if(key==="freeze"){freezeUntil=Date.now()+5000;toast("❄️ 時間凍結 5 秒！")}
  renderItems();
 }
+const RECORD_KEY="colorPopHighRecordsV1";
+function getRecords(){try{return JSON.parse(localStorage.getItem(RECORD_KEY)||"{}")}catch(e){return {}}}
+function renderRecords(){
+ const records=getRecords();
+ const labels={normal:"普通模式",hard:"困難模式",items:"道具賽",fun:"娛樂模式"};
+ const board=$("recordBoard");if(!board)return;
+ board.innerHTML=Object.entries(labels).map(([key,label])=>`<div class="record-card"><small>${label}</small><b>${Number(records[key]||0).toLocaleString()}</b><small>最高分</small></div>`).join("");
+}
+renderRecords();
 function start(selectedMode){
  mode=selectedMode;score=0;combo=0;bestCombo=0;seconds=120;round=0;correctCount=0;level=1;wrongStreak=0;lives=3;itemGiftElapsed=0;
  inventory={time:0,shield:0,double:0,freeze:0};questionHistory=[];commentBags={good:[],bad:[]};activeShield=false;doubleNext=false;freezeUntil=0;specialType=null;specialDeadline=0;
- clearInterval(timer);clearTimeout(toastTimer);
+ clearInterval(timer);clearTimeout(toastTimer);toastQueue=[];toastBusy=false;$("popupToast").classList.remove("show");
  $("score").textContent=0;$("combo").textContent=0;$("time").textContent=untimed()?"∞":"120";$("progress").style.width="100%";
  $("progress").parentElement.style.display=untimed()?"none":"block";
  $("modeLabel").textContent=modeName();$("wrongStreak").textContent="失誤 0 次";renderHearts();renderItems();
@@ -385,6 +413,8 @@ function specialMessage(type){
  })[type];
 }
 function next(){
+ // 換題時立即清除上一題的彈窗訊息與等待中的訊息；新題通知可重新彈出。
+ clearTimeout(toastTimer);toastQueue=[];toastBusy=false;$("popupToast").classList.remove("show");$("popupToast").textContent="";
  if(!untimed()&&seconds<=0){end("time");return}
  locked=false;round++;level=round>18?3:round>5?2:1;
  $("level").textContent="難度 "+level;$("round").textContent=`答對 ${correctCount} 題 · 第 ${round} 題`;
@@ -476,9 +506,14 @@ function pick(btn){
 }
 function rankFor(n){return n>=40?"色彩之神":n>=30?"色彩大師":n>=20?"調色高手":n>=10?"色感學徒":"色彩新手"}
 function end(reason){
- clearInterval(timer);$("play").classList.add("hide");$("finish").classList.remove("hide");
+ clearInterval(timer);
+ const records=getRecords(),previous=Number(records[mode]||0),isNew=score>previous;
+ if(isNew){records[mode]=score;try{localStorage.setItem(RECORD_KEY,JSON.stringify(records))}catch(e){}}
+ renderRecords();
+ $("play").classList.add("hide");$("finish").classList.remove("hide");
  $("finalScore").textContent=correctCount;$("medal").textContent=correctCount>=40?"🏆":correctCount>=30?"🥇":correctCount>=20?"🥈":"🎨";
  $("summary").textContent=`${modeName()}結束！答對 ${correctCount} 題，總得分 ${score} 分，最高連擊 ${bestCombo} 次。稱號：${rankFor(correctCount)}。${reason==="lives"?"生命值已耗盡。":reason==="time"?"時間結束！":"再來挑戰更高紀錄吧！"}`;
+ $("summary").textContent+=isNew?" 🏆 恭喜！刷新此模式最高紀錄！":` 此模式最高紀錄：${Number(records[mode]||0)} 分。`;
  const log=$("questionLog");
  const rows=questionHistory.map(q=>`<div class="q-row ${q.correct?"good":"bad"}"><span>第 ${q.number} 題</span><span><b>${q.correct?"✓ 答對":"✕ 答錯"}</b><br><span class="q-comment">${q.comment}</span></span><strong>${q.correct?"＋"+q.points:"0"} 分</strong></div>`).join("");
  log.innerHTML=`<h3>📋 每題得分紀錄（共 ${questionHistory.length} 題）</h3>${rows||'<p class="muted">這次還沒有完成題目紀錄。</p>'}<div class="q-total"><span>答對 ${correctCount} 題</span><span>總分 ${score} 分</span></div>`;
